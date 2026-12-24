@@ -28,3 +28,10 @@ These development checkouts use sibling path dependencies where needed:
 Dependency aliases preserve the source names `hyper` and `h2`. Consumers must
 select the renamed packages explicitly; they do not automatically replace the
 original crates elsewhere in a dependency graph.
+
+## Upstream correctness fix
+
+Carry [hyperium/hyper#4233](https://github.com/hyperium/hyper/pull/4233),
+commit `3d1547cbec5b843b0bfd1fbebf93e12002add535`: finish flushing both Hyper and
+transport buffers before HTTP/1 upgrade handoff. The earlier conditional flush missed
+transport-owned bytes. Both upstream regressions live in `src/tests/upgrade_flush.rs`.
