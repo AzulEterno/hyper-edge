@@ -278,6 +278,13 @@ impl<E> Builder<E> {
         self
     }
 
+    /// Advertise extended CONNECT and SETTINGS_WT_ENABLED (draft-ietf-webtrans-http2-16).
+    /// The application must handle the `webtransport` protocol and capsule stream.
+    pub fn enable_webtransport(&mut self) -> &mut Self {
+        self.h2_builder.webtransport = true;
+        self
+    }
+
     /// Sets the header table size.
     ///
     /// This setting informs the peer of the maximum size of the header compression

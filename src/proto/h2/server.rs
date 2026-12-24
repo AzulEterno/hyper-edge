@@ -47,6 +47,7 @@ pub(crate) struct Config {
     pub(crate) initial_stream_window_size: u32,
     pub(crate) max_frame_size: u32,
     pub(crate) enable_connect_protocol: bool,
+    pub(crate) webtransport: bool,
     pub(crate) max_concurrent_streams: Option<u32>,
     pub(crate) max_pending_accept_reset_streams: Option<usize>,
     pub(crate) max_local_error_reset_streams: Option<usize>,
@@ -67,6 +68,7 @@ impl Default for Config {
             initial_stream_window_size: DEFAULT_STREAM_WINDOW,
             max_frame_size: DEFAULT_MAX_FRAME_SIZE,
             enable_connect_protocol: false,
+            webtransport: false,
             max_concurrent_streams: Some(200),
             max_pending_accept_reset_streams: None,
             max_local_error_reset_streams: Some(DEFAULT_MAX_LOCAL_ERROR_RESET_STREAMS),
@@ -152,7 +154,9 @@ where
         if let Some(size) = config.header_table_size {
             builder.header_table_size(size);
         }
-        if config.enable_connect_protocol {
+        if config.webtransport {
+            builder.enable_webtransport();
+        } else if config.enable_connect_protocol {
             builder.enable_connect_protocol();
         }
         let handshake = builder.handshake(Compat::new(io));

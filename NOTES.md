@@ -49,3 +49,9 @@ Carry [hyperium/hyper#4233](https://github.com/hyperium/hyper/pull/4233),
 commit `3d1547cbec5b843b0bfd1fbebf93e12002add535`: finish flushing both Hyper and
 transport buffers before HTTP/1 upgrade handoff. The earlier conditional flush missed
 transport-owned bytes. Both upstream regressions live in `src/tests/upgrade_flush.rs`.
+
+## HTTP/2 WebTransport
+
+Forward the explicit server opt-in to the h2 builder. Ordinary extended CONNECT
+remains independently selectable.
+Keep this edge API until upstream has equivalent settings negotiation.
