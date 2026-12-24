@@ -1,8 +1,8 @@
 # hyper-edge: purpose and attribution
 
 This repository is an independent development fork of
-[hyper](https://github.com/hyperium/hyper), starting from upstream
-1.12.0. Its purpose is to evaluate and carry selected fixes and improvements
+[hyper](https://github.com/hyperium/hyper), based on upstream
+1.13.1. Its purpose is to evaluate and carry selected fixes and improvements
 while we eagerly wait for them to land upstream and appear in official releases.
 
 We do not want to take credit for the upstream project or for fixes written by
@@ -46,6 +46,12 @@ frame sizes, flow control and flush ownership remain unchanged.
 ## Upstream correctness fix
 
 Carry [hyperium/hyper#4233](https://github.com/hyperium/hyper/pull/4233),
-commit `7042ee2961e6edd0f8ca364ef1741624572f8aca`: flush buffered HTTP/1
-responses before upgrade handoff. Runtime logic and regression originate from
-the upstream PR author; the regression lives under `src/tests/upgrade_flush.rs`.
+commit `3d1547cbec5b843b0bfd1fbebf93e12002add535`: finish flushing both Hyper and
+transport buffers before HTTP/1 upgrade handoff. The earlier conditional flush missed
+transport-owned bytes. Both upstream regressions live in `src/tests/upgrade_flush.rs`.
+
+## HTTP/2 WebTransport
+
+Forward the explicit server opt-in to the h2 builder. Ordinary extended CONNECT
+remains independently selectable.
+Keep this edge API until upstream has equivalent settings negotiation.
